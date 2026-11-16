@@ -334,12 +334,13 @@ class ScatterPlot extends MySVG
       {
         item.addEventListener("click", function(event) 
         {
-          event.preventDefault()
+          event.preventDefault();
+          let target = event.target.classList.contains("dropdown-item")  ? event.target : event.target.parentElement;
           let text_ids = [];
           _this.current_selected_outlier = [];
           _this.current_selected_subgroup = [];
 
-          switch(event.target.dataset.type)
+          switch(target.dataset.type)
           {
             case ListItemTypes.GLOBAL_OUTLIER:
             {
@@ -350,16 +351,16 @@ class ScatterPlot extends MySVG
             case ListItemTypes.GLOBAL_SUBGROUP:
             {
               let global_group = _this.context_data.subgroup.ids
-                .filter(function(item, item_index){ return _this.context_data.subgroup.global[item_index] === +event.target.dataset.value; })
+                .filter(function(item, item_index){ return _this.context_data.subgroup.global[item_index] === +target.dataset.value; })
                 .sort();
 
-              text_ids = _this.call_back.end(global_group, "subgroup");
+                text_ids = _this.call_back.end(global_group, "subgroup");
               _this.current_selected_subgroup = text_ids;                
               break;
             }              
             case ListItemTypes.LOCAL_OUTLIER:
             {
-              let class_index = _this.context_data.outlier.local_labels.indexOf(event.target.dataset.value);
+              let class_index = _this.context_data.outlier.local_labels.indexOf(target.dataset.value);
 
               text_ids = _this.call_back.end(_this.context_data.outlier.local_ids[class_index], "outlier");
               _this.current_selected_outlier = text_ids;
@@ -367,9 +368,9 @@ class ScatterPlot extends MySVG
             }              
             case ListItemTypes.LOCAL_SUBGROUP:
             {
-              let class_index = _this.context_data.subgroup.local_labels.indexOf(event.target.dataset.parent);
+              let class_index = _this.context_data.subgroup.local_labels.indexOf(target.dataset.parent);
               let local_group = _this.context_data.subgroup.local_ids[class_index]
-                .filter(function(item, item_index){ return _this.context_data.subgroup.local[class_index][item_index] === +event.target.dataset.value; })
+                .filter(function(item, item_index){ return _this.context_data.subgroup.local[class_index][item_index] === +target.dataset.value; })
                 .sort();
 
               text_ids = _this.call_back.end(local_group, "subgroup");
